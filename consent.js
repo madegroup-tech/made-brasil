@@ -35,7 +35,7 @@ CookieConsent.run({
         consentModal: {
           title: 'Cookies no site da Made',
           description:
-            'Usamos cookies necessários para o site funcionar e, só se você aceitar, cookies de análise para entender como o site é usado. Veja a <a href="/privacidade.html">política de privacidade</a>.',
+            'Usamos cookies necessários para o site funcionar e, só se você aceitar, cookies de análise para entender como o site é usado. Veja a <a href="/privacidade">política de privacidade</a>.',
           acceptAllBtn: 'Aceitar',
           acceptNecessaryBtn: 'Recusar',
           showPreferencesBtn: 'Preferências',
@@ -50,7 +50,7 @@ CookieConsent.run({
             {
               title: 'Como usamos cookies',
               description:
-                'Você escolhe o que permitir. Pode mudar de ideia quando quiser pelo link "Cookies" no rodapé. Detalhes na <a href="/privacidade.html">política de privacidade</a>.',
+                'Você escolhe o que permitir. Pode mudar de ideia quando quiser pelo link "Cookies" no rodapé. Detalhes na <a href="/privacidade">política de privacidade</a>.',
             },
             {
               title: 'Necessários',

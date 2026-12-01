@@ -17,3 +17,7 @@
 
 /*.svg
   Cache-Control: public, max-age=2592000
+
+# Cópia de teste no workers.dev (e URLs de preview) fora dos buscadores. Não vale para o domínio final.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

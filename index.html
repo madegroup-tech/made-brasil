@@ -15,7 +15,31 @@
 <meta property="og:image" content="https://www.madegroup.com.br/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Made Brasil · Criatividade que vende.">
+<meta name="twitter:description" content="Powerhouse criativa 360 para marcas que querem crescer. Conheça os trabalhos e teste a Made.">
 <meta name="twitter:image" content="https://www.madegroup.com.br/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Made Brasil",
+  "url": "https://www.madegroup.com.br/",
+  "logo": "https://www.madegroup.com.br/apple-touch-icon.png",
+  "image": "https://www.madegroup.com.br/og.jpg",
+  "description": "Powerhouse criativa 360 independente, parte do Grupo Made: publicidade, conteúdo, entretenimento e design para marcas líderes e marcas em expansão.",
+  "telephone": "+55-21-3580-1662",
+  "email": "arodrigues@madegroup.com.br",
+  "address": [
+    {"@type": "PostalAddress", "streetAddress": "R. Butantã, 194, Sala 2-109, Pinheiros", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
+    {"@type": "PostalAddress", "streetAddress": "R. Jardim Botânico, 657, Grupo 225, Jardim Botânico", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}
+  ],
+  "parentOrganization": {"@type": "Organization", "name": "Grupo Made", "url": "https://made.com.mx"},
+  "sameAs": [
+    "https://www.instagram.com/agenciamade_brasil/",
+    "https://www.linkedin.com/company/madegroup-brasil/"
+  ]
+}
+</script>
 <meta name="theme-color" content="#1e1e1e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1018,7 +1042,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
           <span class="c-k">Direto com o fundador</span>
           <p class="c-line">Prefere pular o formulário? Escreva para o Alvinho. A resposta vem dele.</p>
           <a class="c-mail" href="mailto:arodrigues@madegroup.com.br?subject=Quero%20conversar%20com%20a%20Made">arodrigues@<wbr>madegroup.com.br</a>
-          <button type="button" class="c-copy" id="copyMail">Copiar e-mail</button>
+          <button type="button" class="c-copy" id="copyMail" data-ev="email_copy">Copiar e-mail</button>
         </div>
       </div>
       <form id="form" class="rv" name="contato" method="POST" action="/api/contato">
@@ -1037,7 +1061,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
         </select>
         <textarea name="msg" placeholder="Conte o desafio" aria-label="Mensagem"></textarea>
         <button class="btn primary" type="submit">Quero conversar</button>
-        <p class="lgpd">Usamos seus dados só para responder a este contato (o e-mail é enviado pelo Resend). Saiba mais na <a href="/privacidade.html">política de privacidade</a>.</p>
+        <p class="lgpd">Usamos seus dados só para responder a este contato (o e-mail é enviado pelo Resend). Saiba mais na <a href="/privacidade">política de privacidade</a>.</p>
         <div class="sent ok" id="sentOk" role="status"><b>Recebido.</b> Sua mensagem foi enviada. A Made volta a falar com você em breve.</div>
         <div class="sent err" id="sentErr" role="alert"></div>
         <div class="sent" id="sent">
@@ -1086,7 +1110,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
 <footer>
   <div class="wrap">
     <span class="f-group">© 2026 Made Brasil · Parte do Grupo Made<span class="f-legal"> · <mark>[RAZÃO SOCIAL]</mark> · CNPJ <mark>[CNPJ]</mark></span></span>
-    <div class="net"><a href="/privacidade.html">Política de privacidade</a><button type="button" class="f-cookies" data-cc="show-preferencesModal">Cookies</button><a href="https://www.instagram.com/agenciamade_brasil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/madegroup-brasil/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="net"><a href="/privacidade">Política de privacidade</a><button type="button" class="f-cookies" data-cc="show-preferencesModal">Cookies</button><a href="https://www.instagram.com/agenciamade_brasil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/madegroup-brasil/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 
@@ -1341,7 +1365,8 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
   f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f);if(d.get('website'))return;
     btn.disabled=true;const t=btn.textContent;btn.textContent='Enviando…';
     sent.style.display=err.style.display=ok.style.display='none';
-    track('lead_form_submit',{formato:d.get('modo')||'',segmento:d.get('segmento')||''});
+    const ev={formato:d.get('modo')||'',segmento:d.get('segmento')||''};
+    track('lead_form_submit',ev);
     let result='fallback';
     if(/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){
       try{const r=await fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(d))});
@@ -1349,8 +1374,8 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
         else if(r.status===400){const j=await r.json().catch(()=>({}));result={fields:j.fields||[]}}
       }catch(e){}}
     btn.disabled=false;btn.textContent=t;
-    if(result==='ok'){ok.style.display='block';f.querySelectorAll('input:not([type=hidden]),textarea,select').forEach(x=>{if(x.name!=='website')x.value=''});track('lead_form_ok')}
-    else if(result==='fallback')mail(d);
+    if(result==='ok'){ok.style.display='block';f.querySelectorAll('input:not([type=hidden]),textarea,select').forEach(x=>{if(x.name!=='website')x.value=''});track('lead_form_ok',ev)}
+    else if(result==='fallback'){mail(d);track('lead_form_fallback',ev)}
     else{const w=result.fields.map(k=>LABEL[k]||k).join(', ');err.textContent=w?`Confira ${w} e tente de novo.`:'Confira os campos e tente de novo.';err.style.display='block'}
   };
   document.getElementById('sentCopy').onclick=async function(){try{await navigator.clipboard.writeText('Para: arodrigues@madegroup.com.br, oi.dani@madegroup.com.br\n\n'+body);this.textContent='Mensagem copiada ✓'}catch(e){this.textContent='Não foi possível copiar'}};

@@ -23,9 +23,23 @@ export default {
     if (url.pathname !== '/api/contato') return json({ error: 'not_found' }, 404);
     if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
-    // Só aceita envio vindo do próprio site.
+    // Só aceita envio vindo do próprio site. "Origin: null" (iframe com sandbox, alguns redirecionamentos)
+    // não é uma URL válida e também é recusado.
     const origin = request.headers.get('Origin');
-    if (origin && new URL(origin).host !== url.host) return json({ error: 'forbidden' }, 403);
+    if (origin) {
+      let host = '';
+      try {
+        host = new URL(origin).host;
+      } catch {}
+      if (host !== url.host) return json({ error: 'forbidden' }, 403);
+    }
+
+    // Limite de envios por IP (binding CONTACT_LIMIT em wrangler.jsonc). Sem o binding, segue sem limite.
+    if (env.CONTACT_LIMIT) {
+      const ip = request.headers.get('CF-Connecting-IP') || 'sem-ip';
+      const { success } = await env.CONTACT_LIMIT.limit({ key: ip });
+      if (!success) return json({ error: 'rate_limited' }, 429);
+    }
 
     let raw;
     try {
