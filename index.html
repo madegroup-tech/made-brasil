@@ -555,8 +555,9 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
   .film-sound:hover{background:var(--mint);border-color:var(--mint);color:var(--ink)}
 
   /* NEVER em movimento */
-  .never-box{display:inline-block;white-space:nowrap;vertical-align:baseline}
-  .never{display:inline-block;white-space:nowrap;transform-origin:left 75%;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s;will-change:transform}
+  .never-box{position:relative;display:inline-block;white-space:nowrap;vertical-align:baseline;height:.86em}
+  .never-bl{display:inline-block;width:0;height:0} /* marca a baseline da linha dentro da caixa */
+  .never{position:absolute;left:0;bottom:-.07em;line-height:1;display:inline-block;white-space:nowrap;transform-origin:left 75%;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s;will-change:transform}
 
   /* CASES COM VÍDEO */
   .card .cover.has-v{position:relative;overflow:hidden}
@@ -770,7 +771,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
 <!-- HERO -->
 <header class="hero hA" id="top"><div class="wrap">
   <svg class="hA-logo rv" role="img" aria-label="Made"><use href="#made-logo"/></svg>
-  <h1 class="hA-motto rv">Established<br>Since <em class="never-box" role="img" aria-label="Never."><span class="never" id="never" aria-hidden="true">Never.</span></em></h1>
+  <h1 class="hA-motto rv">Established<br>Since <em class="never-box" role="img" aria-label="Never."><i class="never-bl" aria-hidden="true"></i><span class="never" id="never" aria-hidden="true">Never.</span></em></h1>
   <div class="hA-foot rv">
     <div class="hA-claim">Criatividade que <em>vende.</em></div>
     <div class="cta"><a href="#contato" class="btn primary">Fale com a Made</a><a href="#trabalhos" class="btn ghost">Ver trabalhos</a></div>
@@ -1413,12 +1414,16 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
   const C=['#88d1ad','#88d1ad','#d85b4f','#e6dcda','#88d1ad'];
   let i=0,t,base=0;
   const apply=x=>{el.style.fontFamily=`"${x.f}",Inter,sans-serif`;el.style.fontWeight=x.w;el.style.fontStyle=x.st;el.style.letterSpacing=x.ls};
-  function measure(){el.style.transform='none';apply(F[0]);base=el.offsetWidth;box.style.width=base+'px'}
+  /* alinha a baseline de cada fonte com a da linha (o span é absoluto, fora do fluxo) */
+  const bl=box.querySelector('.never-bl');
+  function dy(){const b=document.createElement('i');b.style.cssText='display:inline-block;width:0;height:0';el.appendChild(b);const d=bl.offsetTop-(el.offsetTop+b.offsetTop);/* offset* ignora transform em transição */b.remove();return d.toFixed(1)}
+  function measure(){el.style.transform='none';apply(F[0]);base=el.offsetWidth;box.style.width=base+'px';el.style.translate=`0 ${dy()}px`}
   function step(){
     i=(i+1)%F.length;const x=F[i];apply(x);el.style.transform='none';
     const w=el.offsetWidth||base;let k=base/w*(0.9+Math.random()*.16);
     if(i===0)k=1;
     const sk=i===0?0:(Math.random()*8-4).toFixed(1);
+    el.style.translate=`0 ${dy()}px`;/* fora da transição: sem deslize vertical */
     el.style.transform=`scale(${k.toFixed(3)}) skewX(${sk}deg)`;
     el.style.color=i===0?'#88d1ad':C[Math.floor(Math.random()*C.length)];
     t=setTimeout(step,i===0?1400:380+Math.random()*320);
