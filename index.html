@@ -604,6 +604,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
   .punch.br .punch-tag .pt-mx{opacity:.5}
   @media(max-width:700px){.punch{height:260vh}.punch-txt{font-size:clamp(28px,min(11vw,7vh),56px)}}
   @media(prefers-reduced-motion:reduce){.punch{height:auto}.punch-stick{position:relative;height:auto;padding:120px 0}.punch-txt .w{opacity:1}}
+  .film-main.film-169{aspect-ratio:16/9}
   .cl-grid-wrap{grid-template-columns:1fr!important;gap:48px!important}
   .cl-head{display:grid;grid-template-columns:6fr 5fr;column-gap:48px;align-items:end}
   .cl-head .eyebrow{grid-column:1/-1}
@@ -809,6 +810,12 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
       </p>
     </div>
   </div>
+</section>
+
+<!-- REEL -->
+<section class="film" id="reel" aria-label="Reel da Made">
+  <video class="film-main film-169" src="reel_made.mp4" poster="reel_poster.jpg" muted loop playsinline preload="none"></video>
+  <button class="film-sound" type="button">Ativar som</button>
 </section>
 
 <!-- FUNDADOR -->
@@ -1390,11 +1397,13 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
 (function(){const b=document.getElementById('copyMail');if(!b)return;b.onclick=async()=>{try{await navigator.clipboard.writeText('arodrigues@madegroup.com.br');b.textContent='E-mail copiado ✓'}catch(e){b.textContent='arodrigues@madegroup.com.br'}setTimeout(()=>b.textContent='Copiar e-mail',2500)}})();
 
 /* FILME: toca em loop quando entra na tela */
-(function(){const v=document.getElementById('filmMain'),snd=document.getElementById('filmSound');const bg={play:()=>Promise.resolve(),pause:()=>{},currentTime:0};if(!v)return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const play=()=>{v.play().catch(()=>{});bg.play().catch(()=>{})}, pause=()=>{v.pause();bg.pause()};
-  if(!reduce){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():pause()),{threshold:.35}).observe(v)}
-  snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Ativar som':'Desativar som';if(v.paused)play()};
+/* Filmes em tela cheia (Made with love e Reel): tocam mudos quando entram na tela e pausam quando saem */
+(function(){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.film').forEach(sec=>{const v=sec.querySelector('.film-main'),snd=sec.querySelector('.film-sound');if(!v)return;
+    const play=()=>{v.play().catch(()=>{})}, pause=()=>{v.pause()};
+    if(!reduce){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():pause()),{threshold:.35}).observe(v)}
+    if(snd)snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Ativar som':'Desativar som';if(v.paused)play()};
+  });
 })();
 
 /* NEVER: nunca para */

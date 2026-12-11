@@ -11,3 +11,6 @@ BACKLOG.md
 .dev.vars.*
 .env
 .env.*
+
+# Arquivos brutos (não vão para o site)
+_TMP/
