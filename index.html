@@ -611,13 +611,13 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
   .cl-head .cl-title{grid-column:1}
   .cl-head p{grid-column:2;justify-self:end}
   .cl-head p{margin-top:0!important;max-width:420px}
-  .cl-grid{grid-template-columns:repeat(7,1fr)!important}
+  .cl-grid{grid-template-columns:repeat(5,1fr)!important}
   .cl-cell{height:132px!important;padding:0 18px!important}
-  .cl-cell img{max-width:100%;max-height:34px;object-fit:contain;opacity:.62;transition:opacity .3s}
+  .cl-cell img{max-width:min(100%,140px);max-height:34px;object-fit:contain;opacity:.62;transition:opacity .3s}
   .cl-cell img.tall{max-height:62px}
   .cl-cell:hover img{opacity:1}
-  @media(max-width:1000px){.cl-grid{grid-template-columns:repeat(4,1fr)!important}.cl-head{grid-template-columns:1fr;gap:16px}.cl-head p{grid-column:1;justify-self:start}}
-  @media(max-width:560px){.cl-grid{grid-template-columns:repeat(2,1fr)!important}.cl-cell{height:104px!important}.cl-cell img{max-height:28px}.cl-cell img.tall{max-height:52px}}
+  @media(max-width:1000px){.cl-grid{grid-template-columns:repeat(3,1fr)!important}.cl-head{grid-template-columns:1fr;gap:16px}.cl-head p{grid-column:1;justify-self:start}}
+  @media(max-width:560px){.cl-grid{grid-template-columns:repeat(2,1fr)!important}.cl-cell:last-child:nth-child(odd){grid-column:1/-1}.cl-cell{height:104px!important}.cl-cell img{max-height:28px}.cl-cell img.tall{max-height:52px}}
 
   /* CRÉDITOS */
   .credits{margin-top:24px;font-size:13.5px;line-height:1.75;color:var(--gray);max-width:620px}
@@ -856,7 +856,23 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
       <h2 class="cl-title">Marcas que crescem com a Made.</h2>
       <p>De marcas globais a empresas em plena expansão, no Brasil e em toda a América Latina.</p>
     </div>
-    <div class="cl-grid rv"><div class="cl-cell"><img width="279" height="216" src="logos/prudential.png" alt="Prudential" class="tall" loading="lazy"></div><div class="cl-cell"><img width="393" height="90" src="logos/hapvida.png" alt="Hapvida" class="" loading="lazy"></div><div class="cl-cell"><img width="387" height="102" src="logos/metrorio.png" alt="MetrôRio" class="" loading="lazy"></div><div class="cl-cell"><img width="366" height="99" src="logos/dasa.png" alt="Dasa" class="" loading="lazy"></div><div class="cl-cell"><img width="360" height="114" src="logos/enova.png" alt="e-Nova Energy Hub" class="" loading="lazy"></div><div class="cl-cell"><img width="348" height="105" src="logos/alares.png" alt="Alares" class="" loading="lazy"></div><div class="cl-cell"><img width="345" height="66" src="logos/recode.png" alt="Recode" class="" loading="lazy"></div><div class="cl-cell"><img width="399" height="90" src="logos/sergiofranco.png" alt="Sérgio Franco Medicina Diagnóstica" class="" loading="lazy"></div><div class="cl-cell"><img width="336" height="66" src="logos/drogasmil.png" alt="Drogasmil" class="" loading="lazy"></div><div class="cl-cell"><img width="222" height="207" src="logos/patrimar.png" alt="Patrimar" class="tall" loading="lazy"></div><div class="cl-cell"><img width="366" height="99" src="logos/novolar.png" alt="Novolar" class="" loading="lazy"></div><div class="cl-cell"><img width="342" height="111" src="logos/silimed.png" alt="Silimed" class="" loading="lazy"></div><div class="cl-cell"><img width="225" height="195" src="logos/bandnews.png" alt="BandNews FM" class="tall" loading="lazy"></div><div class="cl-cell"><img width="321" height="81" src="logos/propmark.png" alt="Propmark" class="" loading="lazy"></div></div>
+    <div class="cl-grid rv"><!-- Clientes em ordem alfabética -->
+      <div class="cl-cell"><img width="348" height="105" src="logos/alares.png" alt="Alares" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="225" height="195" src="logos/bandnews.png" alt="BandNews FM" class="tall" loading="lazy"></div>
+      <div class="cl-cell"><img width="366" height="99" src="logos/dasa.png" alt="Dasa" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="336" height="66" src="logos/drogasmil.png" alt="Drogasmil" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="360" height="114" src="logos/enova.png" alt="e-Nova Energy Hub" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="387" height="102" src="logos/metrorio.png" alt="MetrôRio" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="366" height="99" src="logos/novolar.png" alt="Novolar" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="222" height="207" src="logos/patrimar.png" alt="Patrimar" class="tall" loading="lazy"></div>
+      <div class="cl-cell"><img width="374" height="69" src="logos/profapet.png" alt="ProfaPet" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="321" height="81" src="logos/propmark.png" alt="Propmark" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="279" height="216" src="logos/prudential.png" alt="Prudential" class="tall" loading="lazy"></div>
+      <div class="cl-cell"><img width="345" height="66" src="logos/recode.png" alt="Recode" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="399" height="90" src="logos/sergiofranco.png" alt="Sérgio Franco Medicina Diagnóstica" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="342" height="111" src="logos/silimed.png" alt="Silimed" class="" loading="lazy"></div>
+      <div class="cl-cell"><img width="380" height="182" src="logos/zelluz.png" alt="Zelluz" class="tall" loading="lazy"></div>
+    </div>
   </div>
   <div class="cl-net rv" aria-label="Clientes do Grupo Made">
     <div class="cl-net-label">No Grupo Made</div>
@@ -1517,7 +1533,7 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
   });
   const stag=(sel,cols)=>document.querySelectorAll(sel).forEach((el,i)=>{el.style.transitionDelay=((i%cols)*90+Math.floor(i/cols)*40)+'ms'});
   stag('.segs .seg',4);stag('.vals li:not(.dark)',4);stag('.m-grid .modo',4);stag('#grid .card',2);
-  document.querySelectorAll('.cl-grid .cl-cell').forEach((c,i)=>{const r=Math.floor(i/7),k=i%7;c.style.transitionDelay=((r+k)*70)+'ms'});
+  document.querySelectorAll('.cl-grid .cl-cell').forEach((c,i)=>{const r=Math.floor(i/5),k=i%5;c.style.transitionDelay=((r+k)*70)+'ms'});
   document.querySelectorAll('.og').forEach((o,i)=>{o.classList.add('rv');o.style.transitionDelay=(i*110)+'ms';io.observe(o)});
   if(matchMedia('(pointer:fine)').matches){
     document.querySelectorAll('.btn,.rede-link,.c-copy').forEach(b=>{
